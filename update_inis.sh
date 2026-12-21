@@ -2,6 +2,14 @@
 # Run after dump_gog.sh, dump_oldunreal.sh, dump_mutators.sh
 
 set -e
+
+ARCH="$1"
+
+if [ "$ARCH" != "amd64" ] && [ "$ARCH" != "arm" ]; then
+    echo "[ut_docker] Usage: $0 <amd64|arm>"
+    exit 1
+fi
+
 mkdir -p resources
 cd resources
 
@@ -11,12 +19,11 @@ crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Ip
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.DemoRecDriver MaxClientRate 100000
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.DemoRecDriver NetServerMaxTickRate 100
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.DemoRecDriver LanServerMaxTickRate 100
-crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.GameReplicationInfo ServerName 'DECK16][ ALL WEAPONS HIGH PERFORMANCE'
+crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.GameReplicationInfo ServerName 'DECK16][ ALL WEAPONS HIGH PERFORMANCE 2027'
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.GameReplicationInfo ShortName 'DECK16][ ALL WEAPONS'
 crudini --set --ini-options=nospace ../build/inis/System/User.ini Botpack.ChallengeBotInfo bAdjustSkill False
 crudini --set --ini-options=nospace ../build/inis/System/User.ini Botpack.ChallengeBotInfo bRandomOrder False
 crudini --set --ini-options=nospace ../build/inis/System/User.ini Botpack.ChallengeBotInfo Difficulty 7
-sed -i '/ServerPackages=De/d' ../build/inis/System/UnrealTournament.ini
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Botpack.DeathMatchPlus MinPlayers 4
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Botpack.DeathMatchPlus FragLimit 50
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Botpack.DeathMatchPlus TimeLimit 20
@@ -26,11 +33,3 @@ crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Bo
 # crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Botpack.DeathMatchPlus RestartWait 0
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpServer.UdpServerUplink DoUplink True
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpServer.UdpServerUplink UpdateMinutes 1
-
-# AMD64
-mv ../build/inis/System ../build/inis/System64
-# AMD64 END
-
-# ARM
-# mv ../build/inis/System ../build/inis/SystemARM64
-# ARM END

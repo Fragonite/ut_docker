@@ -19,10 +19,4 @@ COPY ./build/inis .
 EXPOSE 7777/udp 7778/udp 8080/tcp
 
 # Run the Unreal Tournament server
-# AMD64
-CMD ["./System64/ucc-bin-amd64", "Server", "DM-Deck16][?mutator=fnn275.GiveWeapons,fnn275.NoItemsMap,fnn275.CmdMut,fnn275.ScoreSave,ServerUtils.ServerUtils", "-lanplay", "-nohomedir"]
-# AMD64 END
-
-# ARM
-# CMD ["./SystemARM64/ucc-bin-arm64", "Server", "DM-Deck16][?mutator=fnn275.GiveWeapons,fnn275.SpecIdlers,fnn275.NoItemsMap,fnn275.CmdMut,fnn275.ScoreSave,ServerUtils.ServerUtils", "-lanplay", "-nohomedir"]
-# ARM END
+CMD ["sh", "-c", "case \"$(uname -m)\" in x86_64) BIN=./System/ucc-bin-amd64 ;; aarch64|arm64) BIN=./System/ucc-bin-arm64 ;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1 ;; esac; exec \"$BIN\" Server 'DM-Deck16][?mutator=fnn366.GiveWeapons,fnn366.NoItemsMap,fnn366.CmdMut,fnn366.ScoreSave,fnn366.BrightPlayer,ServerUtils.ServerUtils' -lanplay -nohomedir"]
