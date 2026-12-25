@@ -59,6 +59,13 @@ rsync -a unpack/classicscoreboard/csb15.u unpack/classicscoreboard/csb15.int ../
 sed -i 's/^ServerActors=UWeb.WebServer/&\nServerActors=csb15.ClassicActor/' ../build/inis/System/UnrealTournament.ini
 sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=csb15/' ../build/inis/System/UnrealTournament.ini
 
+cat << EOF > ../build/inis/System/ClassicSB.ini
+[csb15.ClassicSB]
+CountryFlagsPackage=CountryFlags3
+bMapAuthor=False
+bBotIcons=False
+EOF
+
 # # https://ut99.org/viewtopic.php?t=15633
 # wget --user-agent="Mozilla/5.0" https://github.com/Deaod/VoteSys/releases/download/v11b/VoteSys_v11b.zip -O unpack/votesys.zip
 # ...
@@ -100,10 +107,11 @@ EOF
 # IpToCountry
 # The zip is included with XServerQuery
 mkdir -p unpack/xserverquery/iptocountry
-unzip "unpack/xserverquery/IpToCountry-1.6 (20220122).zip" -d unpack/xserverquery/iptocountry
+unzip -o "unpack/xserverquery/IpToCountry-1.6 (20220122).zip" -d unpack/xserverquery/iptocountry
 rsync -a unpack/xserverquery/iptocountry/ipToCountry.u ../build/mutators/System
 rsync -a unpack/xserverquery/iptocountry/IpToCountry_AOL.u ../build/mutators/System
 rsync -a unpack/xserverquery/iptocountry/CountryFlags3.utx ../build/mutators/Textures
+rsync -a unpack/xserverquery/iptocountry/IpToCountry.ini ../build/inis/System/IpToCountry.ini
 
 sed -i 's/^ServerActors=UWeb.WebServer/&\nServerActors=ipToCountry.LinkActor/' ../build/inis/System/UnrealTournament.ini
 sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=IpToCountry_AOL/' ../build/inis/System/UnrealTournament.ini
