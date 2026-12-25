@@ -131,6 +131,9 @@ elif [ "$ARCH" = "arm" ]; then
     rsync -a unpack/ace14g/SystemARM64/* ../build/mutators/System
 fi
 mkdir -p ../build/mutators/Logs ../build/mutators/Shots
+if [ -f ../ACEFileList-ACEv14g.txt ]; then
+    rsync -a ../ACEFileList-ACEv14g.txt ../build/mutators/System/
+fi
 
 sed -i 's/^ServerActors=UWeb.WebServer/&\nServerActors=NPLoader_v27.NPLActor/' ../build/inis/System/UnrealTournament.ini
 

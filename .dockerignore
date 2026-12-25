@@ -1,0 +1,6 @@
+resources/
+.git/
+ServerUtils/
+*.sh
+*.env
+*.example

@@ -33,3 +33,4 @@ crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Bo
 # crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Botpack.DeathMatchPlus RestartWait 0
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpServer.UdpServerUplink DoUplink True
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpServer.UdpServerUplink UpdateMinutes 1
+crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini UWeb.WebServer bEnabled False
