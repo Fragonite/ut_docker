@@ -34,3 +34,20 @@ crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Bo
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpServer.UdpServerUplink DoUplink True
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpServer.UdpServerUplink UpdateMinutes 1
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini UWeb.WebServer bEnabled False
+
+# Swap bot slots 0/1/2 with Arachne (19), Liche (20), Loque (24)
+swap_bots() {
+    local a="$1"
+    local b="$2"
+    local ini="../build/inis/System/User.ini"
+    for key in BotNames BotClasses BotSkins BotFaces BotTeams; do
+        local va vb
+        va=$(crudini --get "$ini" Botpack.ChallengeBotInfo "${key}[${a}]")
+        vb=$(crudini --get "$ini" Botpack.ChallengeBotInfo "${key}[${b}]")
+        crudini --set --ini-options=nospace "$ini" Botpack.ChallengeBotInfo "${key}[${a}]" "$vb"
+        crudini --set --ini-options=nospace "$ini" Botpack.ChallengeBotInfo "${key}[${b}]" "$va"
+    done
+}
+swap_bots 0 19
+swap_bots 1 20
+swap_bots 2 24
