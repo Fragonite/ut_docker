@@ -22,33 +22,33 @@ mkdir -p mutators/Textures
 
 mkdir -p ../build/mutators/System
 
-# FragNewNet v366
+# FragNewNet v367
 # https://ut99.org/viewtopic.php?t=15699
-mkdir -p unpack/fnn366
-unzip -o "$FNN_ARCHIVE" -d unpack/fnn366
-rsync -a unpack/fnn366/fnn366.u unpack/fnn366/fnn366.int ../build/mutators/System
-rsync -a unpack/fnn366/BPSkins/BP1H366.u unpack/fnn366/BPSkins/BP4H366.u ../build/mutators/System
-rsync -a unpack/fnn366/FragNewNet.ini ../build/inis/System/FragNewNet.ini
+mkdir -p unpack/fnn367
+unzip -o "$FNN_ARCHIVE" -d unpack/fnn367
+rsync -a unpack/fnn367/fnn367.u unpack/fnn367/fnn367.int ../build/mutators/System
+rsync -a unpack/fnn367/BPSkins/BP1H367.u unpack/fnn367/BPSkins/BP4H367.u ../build/mutators/System
+rsync -a unpack/fnn367/FragNewNet.ini ../build/inis/System/FragNewNet.ini
 
-sed -i 's/^ServerActors=UWeb.WebServer/&\nServerActors=fnn366.NewNetServer/' ../build/inis/System/UnrealTournament.ini
-sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=fnn366/' ../build/inis/System/UnrealTournament.ini
-sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=BP1H366/' ../build/inis/System/UnrealTournament.ini
-sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=BP4H366/' ../build/inis/System/UnrealTournament.ini
+sed -i 's/^ServerActors=UWeb.WebServer/&\nServerActors=fnn367.NewNetServer/' ../build/inis/System/UnrealTournament.ini
+sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=fnn367/' ../build/inis/System/UnrealTournament.ini
+sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=BP1H367/' ../build/inis/System/UnrealTournament.ini
+sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=BP4H367/' ../build/inis/System/UnrealTournament.ini
 sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=SkeletalChars/' ../build/inis/System/UnrealTournament.ini
 
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.UTPure MinClientRate 50000
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.UTPure MaxClientRate 50000
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.UTPure 'PlayerPacks[0]' BP1
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.UTPure 'PlayerPacks[1]' BP4
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.UTPure MinClientRate 50000
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.UTPure MaxClientRate 50000
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.UTPure 'PlayerPacks[0]' BP1
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.UTPure 'PlayerPacks[1]' BP4
 
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.NoItemsMap bNoInvisibility False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.NoItemsMap bNoAmplifier False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.NoItemsMap bNoShieldBelt False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.NoItemsMap bNoArmor False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.NoItemsMap bNoThighPads False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.NoItemsMap bNoMedBoxes False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.NoItemsMap bNoVials False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn366.NoItemsMap bNoJumpBoots False
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoInvisibility False
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoAmplifier False
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoShieldBelt False
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoArmor False
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoThighPads False
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoMedBoxes False
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoVials False
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoJumpBoots False
 
 # Classic ScoreBoard v15
 # https://ut99.org/viewtopic.php?t=15881

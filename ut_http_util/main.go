@@ -5,6 +5,7 @@ import (
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"io"
 	"log"
@@ -26,21 +27,17 @@ type config struct {
 	utDir        string
 	cacheDir     string
 	uccBin       string
-	webhookSec   string
-	fileListURL  string
-	fileListDest string
+	webhookSec string
 }
 
 func loadConfig() config {
 	utDir := envOr("UT_DIR", "/app")
 	return config{
-		listenAddr:   envOr("LISTEN_ADDR", ":8081"),
-		utDir:        utDir,
-		cacheDir:     envOr("CACHE_DIR", filepath.Join(utDir, "RedirectCache")),
-		uccBin:       envOr("UCC_BIN", filepath.Join(utDir, "System", "ucc-bin")),
-		webhookSec:   os.Getenv("WEBHOOK_SECRET"),
-		fileListURL:  os.Getenv("ACE_FILELIST_URL"),
-		fileListDest: envOr("ACE_FILELIST_DEST", filepath.Join(utDir, "System", "ACEFileList-ACEv14g.txt")),
+		listenAddr: envOr("LISTEN_ADDR", ":8081"),
+		utDir:      utDir,
+		cacheDir:   envOr("CACHE_DIR", filepath.Join(utDir, "RedirectCache")),
+		uccBin:     envOr("UCC_BIN", filepath.Join(utDir, "System", "ucc-bin")),
+		webhookSec: os.Getenv("WEBHOOK_SECRET"),
 	}
 }
 
@@ -160,8 +157,32 @@ func compressFile(uccBin, srcPath, cachedPath string) error {
 	return os.Rename(produced, cachedPath)
 }
 
-// handleWebhook verifies an optional GitHub HMAC signature, fetches the latest
-// ACE filelist, atomically replaces it if changed, and optionally runs RESTART_CMD.
+type githubPushPayload struct {
+	Ref        string `json:"ref"`
+	Repository struct {
+		FullName string `json:"full_name"`
+	} `json:"repository"`
+	Commits []struct {
+		Added    []string `json:"added"`
+		Modified []string `json:"modified"`
+	} `json:"commits"`
+}
+
+func findACEFileList(p githubPushPayload) string {
+	for _, c := range p.Commits {
+		for _, f := range append(c.Added, c.Modified...) {
+			if strings.HasPrefix(f, "ACEFileList-") && strings.HasSuffix(f, ".txt") && !strings.ContainsAny(f, "/\\") {
+				return f
+			}
+		}
+	}
+	return ""
+}
+
+// handleWebhook verifies the GitHub HMAC signature, checks whether the push
+// updated a root-level ACEFileList-*.txt on main, fetches it from
+// raw.githubusercontent.com, atomically replaces it in System/ if changed,
+// and signals PID 1 to restart.
 func handleWebhook(cfg config) http.HandlerFunc {
 	client := &http.Client{Timeout: 30 * time.Second}
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -176,12 +197,22 @@ func handleWebhook(cfg config) http.HandlerFunc {
 			return
 		}
 
-		if cfg.fileListURL == "" {
-			http.Error(w, "ACE_FILELIST_URL not configured", http.StatusInternalServerError)
+		var payload githubPushPayload
+		if err := json.Unmarshal(body, &payload); err != nil {
+			http.Error(w, "invalid json", http.StatusBadRequest)
 			return
 		}
 
-		resp, err := client.Get(cfg.fileListURL)
+		fileName := findACEFileList(payload)
+		if payload.Ref != "refs/heads/main" || payload.Repository.FullName == "" || fileName == "" {
+			w.WriteHeader(http.StatusOK)
+			_, _ = w.Write([]byte("ignored\n"))
+			return
+		}
+
+		fileListDest := filepath.Join(cfg.utDir, "System", fileName)
+		fileListURL := "https://raw.githubusercontent.com/" + payload.Repository.FullName + "/main/" + fileName
+		resp, err := client.Get(fileListURL)
 		if err != nil || resp.StatusCode != http.StatusOK {
 			log.Printf("fetch filelist failed: err=%v status=%v", err, respStatus(resp))
 			if resp != nil {
@@ -198,20 +229,20 @@ func handleWebhook(cfg config) http.HandlerFunc {
 			return
 		}
 
-		current, _ := os.ReadFile(cfg.fileListDest)
+		current, _ := os.ReadFile(fileListDest)
 		if bytes.Equal(current, next) {
-			log.Printf("webhook: %s unchanged", cfg.fileListDest)
+			log.Printf("webhook: %s unchanged", fileListDest)
 			w.WriteHeader(http.StatusOK)
 			_, _ = w.Write([]byte("unchanged\n"))
 			return
 		}
 
-		if err := writeFileAtomic(cfg.fileListDest, next, 0o644); err != nil {
+		if err := writeFileAtomic(fileListDest, next, 0o644); err != nil {
 			log.Printf("write filelist failed: %v", err)
 			http.Error(w, "write failed", http.StatusInternalServerError)
 			return
 		}
-		log.Printf("webhook: updated %s (%d bytes)", cfg.fileListDest, len(next))
+		log.Printf("webhook: updated %s (%d bytes)", fileListDest, len(next))
 
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte("updated\n"))
