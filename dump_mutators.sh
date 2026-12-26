@@ -49,6 +49,7 @@ crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.N
 crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoMedBoxes False
 crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoVials False
 crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoJumpBoots False
+crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.GiveWeapons bNoRedeemerOnMap False
 
 # Classic ScoreBoard v15
 # https://ut99.org/viewtopic.php?t=15881
