@@ -24,7 +24,7 @@ crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini En
 crudini --set --ini-options=nospace ../build/inis/System/User.ini Botpack.ChallengeBotInfo bAdjustSkill False
 crudini --set --ini-options=nospace ../build/inis/System/User.ini Botpack.ChallengeBotInfo bRandomOrder False
 crudini --set --ini-options=nospace ../build/inis/System/User.ini Botpack.ChallengeBotInfo Difficulty 7
-crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Botpack.DeathMatchPlus MinPlayers 4
+crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Botpack.DeathMatchPlus MinPlayers 3
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Botpack.DeathMatchPlus FragLimit 50
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Botpack.DeathMatchPlus TimeLimit 20
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Botpack.DeathMatchPlus bChangeLevels False
@@ -51,3 +51,27 @@ swap_bots() {
 swap_bots 0 19
 swap_bots 1 20
 swap_bots 2 24
+
+# Set combat stats from ChallengeBotInfo.uc for Arachne (0), Liche (1), Loque (2)
+# Deviation from vanilla: Arachne (SniperRifle -> ShockRifle) and Liche (none -> ShockRifle)
+USER_INI="../build/inis/System/User.ini"
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'BotAccuracy[0]' '0.600000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'CombatStyle[0]' '-0.500000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'Alertness[0]' '0.000000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'StrafingAbility[0]' '0.000000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'Camping[0]' '0.000000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'FavoriteWeapon[0]' 'Botpack.ShockRifle'
+
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'BotAccuracy[1]' '0.500000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'CombatStyle[1]' '-1.000000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'Alertness[1]' '0.300000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'StrafingAbility[1]' '0.500000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'Camping[1]' '0.000000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'FavoriteWeapon[1]' 'Botpack.ShockRifle'
+
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'BotAccuracy[2]' '1.000000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'CombatStyle[2]' '0.000000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'Alertness[2]' '0.300000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'StrafingAbility[2]' '0.500000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'Camping[2]' '0.000000'
+crudini --set --ini-options=nospace "$USER_INI" Botpack.ChallengeBotInfo 'FavoriteWeapon[2]' ''
