@@ -146,9 +146,13 @@ func findSourceFile(utDir, rawName string) (string, error) {
 }
 
 func compressFile(uccBin, srcPath, cachedPath string) error {
+	absBin, err := filepath.Abs(uccBin)
+	if err != nil {
+		return err
+	}
 	// ucc writes "<srcPath>.uz" next to the source file.
-	cmd := exec.Command(uccBin, "compress", srcPath, "-nohomedir")
-	cmd.Dir = filepath.Dir(uccBin)
+	cmd := exec.Command(absBin, "compress", srcPath, "-nohomedir")
+	cmd.Dir = filepath.Dir(absBin)
 	if out, err := cmd.CombinedOutput(); err != nil {
 		return errors.New(strings.TrimSpace(string(out)) + ": " + err.Error())
 	}
