@@ -1,3 +1,3 @@
 # Custom ACE v1.4g filelist (loaded alongside ACEFileList.txt and preserved across auto-updates).
 # Format (tab-separated): <FILENAME>	<SIZE_IN_BYTES>	<MD5_HASH>	<DESCRIPTION>
-FRAGONVULKANDRV.DLL	4416512	53A5AB851EDC6774769CE7E62376F0CB	FragonVulkanDrv
+FRAGONVULKANDRV.DLL	4429824	B074B1A1DEF73FF13FB96D820688D166	FragonVulkanDrv
