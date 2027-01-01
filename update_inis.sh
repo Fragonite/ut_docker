@@ -14,11 +14,11 @@ mkdir -p resources
 cd resources
 
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpDrv.TcpNetDriver MaxClientRate 100000
-crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpDrv.TcpNetDriver NetServerMaxTickRate 100
-crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpDrv.TcpNetDriver LanServerMaxTickRate 100
+crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpDrv.TcpNetDriver NetServerMaxTickRate 180
+crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini IpDrv.TcpNetDriver LanServerMaxTickRate 180
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.DemoRecDriver MaxClientRate 100000
-crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.DemoRecDriver NetServerMaxTickRate 100
-crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.DemoRecDriver LanServerMaxTickRate 100
+crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.DemoRecDriver NetServerMaxTickRate 180
+crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.DemoRecDriver LanServerMaxTickRate 180
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.GameReplicationInfo ServerName 'DECK16][ ALL WEAPONS HIGH PERFORMANCE 2027'
 crudini --set --ini-options=nospace ../build/inis/System/UnrealTournament.ini Engine.GameReplicationInfo ShortName 'DECK16][ ALL WEAPONS'
 crudini --set --ini-options=nospace ../build/inis/System/User.ini Botpack.ChallengeBotInfo bAdjustSkill False

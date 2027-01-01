@@ -77,7 +77,9 @@ func main() {
 
 	locks := newFileLocks()
 	mux := http.NewServeMux()
-	mux.HandleFunc("POST /webhook", handleWebhook(cfg))
+	if cfg.webhookSec != "" {
+		mux.HandleFunc("POST /webhook", handleWebhook(cfg))
+	}
 	mux.HandleFunc("GET /{file}", handleRedirect(cfg, locks))
 
 	log.Printf("ut_http_util listening on %s (ut=%s cache=%s)", cfg.listenAddr, cfg.utDir, cfg.cacheDir)
@@ -100,6 +102,13 @@ func handleRedirect(cfg config, locks *fileLocks) http.HandlerFunc {
 			return
 		}
 
+		rawName := name[:len(name)-3]
+		switch strings.ToLower(filepath.Ext(rawName)) {
+		case ".u", ".unr", ".utx", ".uax", ".umx":
+		default:
+			http.NotFound(w, r)
+			return
+		}
 		cachedPath := filepath.Join(cfg.cacheDir, name)
 		if _, err := os.Stat(cachedPath); err == nil {
 			http.ServeFile(w, r, cachedPath)
@@ -117,7 +126,6 @@ func handleRedirect(cfg config, locks *fileLocks) http.HandlerFunc {
 			return
 		}
 
-		rawName := name[:len(name)-3] // strip ".uz"
 		srcPath, err := findSourceFile(cfg.utDir, rawName)
 		if err != nil {
 			http.NotFound(w, r)

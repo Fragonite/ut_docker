@@ -1,6 +1,8 @@
 resources/
 .git/
+FragonNet/
 ServerUtils/
 *.sh
+!start-server.sh
 *.env
 *.example

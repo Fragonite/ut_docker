@@ -1,7 +1,6 @@
 # Copy this file to versions.urls (gitignored) and fill in local URLs / cookies if desired.
 OLDUNREAL_AMD64_URL=
 OLDUNREAL_ARM64_URL=
-FNN_URL=
 CSB_URL=
 BP4_URL=
 XSERVERQUERY_URL=

@@ -1,0 +1,3 @@
+*.sh text eol=lf
+fragonnet-release/*.u binary
+fragonnet-release/pose-relay-* binary

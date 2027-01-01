@@ -72,7 +72,6 @@ fi
 
 check_or_download "$GOG_INSTALLER" ""
 check_or_download "$OLDUNREAL_ARCHIVE" "$OLDUNREAL_URL"
-check_or_download "$FNN_ARCHIVE" "$FNN_URL"
 check_or_download "$CSB_ARCHIVE" "$CSB_URL"
 check_or_download "$BP4_ARCHIVE" "$BP4_URL"
 check_or_download "$XSERVERQUERY_ARCHIVE" "$XSERVERQUERY_URL"

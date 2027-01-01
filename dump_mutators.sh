@@ -22,34 +22,15 @@ mkdir -p mutators/Textures
 
 mkdir -p ../build/mutators/System
 
-# FragNewNet v367
-# https://ut99.org/viewtopic.php?t=15699
-mkdir -p unpack/fnn367
-unzip -o "$FNN_ARCHIVE" -d unpack/fnn367
-rsync -a unpack/fnn367/fnn367.u unpack/fnn367/fnn367.int ../build/mutators/System
-rsync -a unpack/fnn367/BPSkins/BP1H367.u unpack/fnn367/BPSkins/BP4H367.u ../build/mutators/System
-rsync -a unpack/fnn367/FragNewNet.ini ../build/inis/System/FragNewNet.ini
-
-sed -i 's/^ServerActors=UWeb.WebServer/&\nServerActors=fnn367.NewNetServer/' ../build/inis/System/UnrealTournament.ini
-sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=fnn367/' ../build/inis/System/UnrealTournament.ini
-sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=BP1H367/' ../build/inis/System/UnrealTournament.ini
-sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=BP4H367/' ../build/inis/System/UnrealTournament.ini
+# The Docker image copies the same versioned package into System.
+packages=(../fragonnet-release/FragonNet*.u)
+if [[ ${#packages[@]} != 1 || ! -f ${packages[0]} ]]; then
+    echo "Expected one FragonNet release package" >&2
+    exit 1
+fi
+pkg=$(basename "${packages[0]}" .u)
+sed -i "/^ServerPackages=TSkMSkins/a ServerPackages=$pkg" ../build/inis/System/UnrealTournament.ini
 sed -i 's/^ServerPackages=TSkMSkins/&\nServerPackages=SkeletalChars/' ../build/inis/System/UnrealTournament.ini
-
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.UTPure MinClientRate 50000
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.UTPure MaxClientRate 50000
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.UTPure 'PlayerPacks[0]' BP1
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.UTPure 'PlayerPacks[1]' BP4
-
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoInvisibility False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoAmplifier False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoShieldBelt False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoArmor False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoThighPads False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoMedBoxes False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoVials False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.NoItemsMap bNoJumpBoots False
-crudini --set --ini-options=nospace ../build/inis/System/FragNewNet.ini fnn367.GiveWeapons bNoRedeemerOnMap False
 
 # Classic ScoreBoard v15
 # https://ut99.org/viewtopic.php?t=15881
